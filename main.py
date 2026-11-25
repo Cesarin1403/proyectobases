@@ -1,64 +1,114 @@
-# main.py
-# Menu de consultas de TaskFlow.
-# Por ahora solo muestra las consultas planeadas; la logica de cada una
-# (las funciones de Cassandra/, Mongo/ y Dgraph/) la conectamos en la siguiente entrega.
+from datetime import datetime
 
-MENU = {
-    "Cassandra": [
-        "Historial de cambios de una tarea",
-        "Actividad de un empleado en un rango de fechas",
-        "Actividad de un proyecto en un dia especifico",
-        "Horas registradas por un empleado en un mes",
-        "Ultimos comentarios de una tarea",
-        "Tareas completadas por un equipo en un rango de fechas",
-    ],
-    "MongoDB": [
-        "Detalle completo de un proyecto",
-        "Tareas de un proyecto por estado y prioridad",
-        "Tareas con una etiqueta especifica",
-        "Tareas vencidas de un proyecto",
-        "Conteo de tareas por estado de un proyecto (agregacion)",
-        "Presupuesto y numero de proyectos por departamento (agregacion)",
-    ],
-    "Dgraph": [
-        "Miembros de un equipo y sus tareas en progreso",
-        "Dependencias directas de una tarea",
-        "Tareas afectadas por el retraso de una tarea",
-        "Carga de trabajo de los integrantes de un equipo",
-        "Equipos y lideres que participan en un proyecto",
-        "Cadena de mando de un empleado",
-    ],
-}
+from connect import get_mongo_db
+from Mongo import mongo
+
+mongo_client, db = get_mongo_db()
 
 
-def print_menu():
-    print("\nTaskFlow")
-    number = 1
-    options = {}
-    for database, queries in MENU.items():
-        print(f"\n--- {database} ---")
-        for query in queries:
-            print(f"{number:2d}. {query}")
-            options[str(number)] = (database, query)
-            number += 1
-    print("\n 0. Salir")
-    return options
+# MongoDB
+def detalle_proyecto():
+    project_id = input("Proyecto (ej. PRJ-001): ")
+    proyecto = mongo.get_project_detail(db, project_id)
+    print(proyecto)
 
 
-def main():
+def tareas_estado_prioridad():
+    project_id = input("Proyecto (ej. PRJ-001): ")
+    status = input("Estado (pendiente, en progreso, en revisión, terminada): ")
+    priority = input("Prioridad (baja, media, alta): ")
+    resultados = mongo.get_tasks_by_status_priority(db, project_id, status, priority)
+    for doc in resultados:
+        print(doc)
+
+
+def tareas_por_etiqueta():
+    tag = input("Etiqueta (ej. backend): ")
+    resultados = mongo.get_tasks_by_tag(db, tag)
+    for doc in resultados:
+        print(doc)
+
+
+def tareas_vencidas():
+    project_id = input("Proyecto (ej. PRJ-001): ")
+    fecha = input("Fecha de referencia (AAAA-MM-DD): ")
+    reference_date = datetime.strptime(fecha, "%Y-%m-%d")
+    resultados = mongo.get_overdue_tasks(db, project_id, reference_date)
+    for doc in resultados:
+        print(doc)
+
+
+def conteo_por_estado():
+    project_id = input("Proyecto (ej. PRJ-001): ")
+    resultados = mongo.count_tasks_by_status(db, project_id)
+    for doc in resultados:
+        print(doc)
+
+
+def presupuesto_por_departamento():
+    year = int(input("Año (ej. 2026): "))
+    resultados = mongo.get_budget_by_department(db, year)
+    for doc in resultados:
+        print(doc)
+
+
+def pendiente():
+    print("Esta consulta todavia no esta lista")
+
+
+def menu():
     while True:
-        options = print_menu()
-        choice = input("\nElige una opcion: ").strip()
-        if choice == "0":
-            print("Hasta luego")
+        print("""
+========= TaskFlow =========
+--- Cassandra ---
+1. Historial de cambios de una tarea
+2. Actividad de un empleado en un rango de fechas
+3. Actividad de un proyecto en un dia
+4. Horas registradas por un empleado en un mes
+5. Ultimos comentarios de una tarea
+6. Tareas completadas por un equipo en un rango de fechas
+--- MongoDB ---
+7. Detalle completo de un proyecto
+8. Tareas de un proyecto por estado y prioridad
+9. Tareas con una etiqueta
+10. Tareas vencidas de un proyecto
+11. Conteo de tareas por estado de un proyecto
+12. Presupuesto y numero de proyectos por departamento
+--- Dgraph ---
+13. Miembros de un equipo y sus tareas en progreso
+14. Dependencias directas de una tarea
+15. Tareas afectadas por el retraso de una tarea
+16. Carga de trabajo de los integrantes de un equipo
+17. Equipos y lideres de un proyecto
+18. Cadena de mando de un empleado
+0. Salir
+""")
+
+        opcion = input("Opción: ")
+
+        if opcion in ["1", "2", "3", "4", "5", "6"]:
+            pendiente()
+        elif opcion == "7":
+            detalle_proyecto()
+        elif opcion == "8":
+            tareas_estado_prioridad()
+        elif opcion == "9":
+            tareas_por_etiqueta()
+        elif opcion == "10":
+            tareas_vencidas()
+        elif opcion == "11":
+            conteo_por_estado()
+        elif opcion == "12":
+            presupuesto_por_departamento()
+        elif opcion in ["13", "14", "15", "16", "17", "18"]:
+            pendiente()
+        elif opcion == "0":
+            print("Saliendo")
+            mongo_client.close()
             break
-        if choice in options:
-            database, query = options[choice]
-            print(f"\n[{database}] {query}")
-            print("Esta consulta se implementa en la siguiente entrega.")
         else:
-            print("Opcion no valida, intenta otra vez.")
+            print("Opción inválida")
 
 
 if __name__ == "__main__":
-    main()
+    menu()

@@ -1,0 +1,25 @@
+task_id,project_id,title,description,status,priority,due_date,created_at,tags,assigned_to,estimated_hours
+TSK-0001,PRJ-001,Implementar login,Pantalla y endpoint de inicio de sesión,en progreso,alta,2026-11-10,2026-10-01,backend/urgente,EMP-003,16
+TSK-0002,PRJ-001,Diseñar pantalla de inicio,Diseño de la página principal del portal,terminada,media,2026-10-20,2026-09-15,frontend/diseño,EMP-005,12
+TSK-0003,PRJ-001,Crear base de datos de clientes,Tablas y datos iniciales de clientes,terminada,alta,2026-09-30,2026-09-01,backend/base de datos,EMP-004,20
+TSK-0004,PRJ-001,Conectar API de pagos,Integrar el portal con el proveedor de pagos,en progreso,alta,2026-12-05,2026-10-20,backend/pagos,EMP-003,24
+TSK-0005,PRJ-001,Pantalla de pagos,Formulario para pagar dentro del portal,pendiente,alta,2026-12-15,2026-11-01,frontend/pagos,EMP-007,14
+TSK-0006,PRJ-001,Pruebas de inicio de sesión,Probar el login con distintos usuarios,en revisión,media,2026-11-20,2026-11-05,pruebas,EMP-008,8
+TSK-0007,PRJ-001,Documentar API,Escribir la documentación de los endpoints,pendiente,baja,2026-11-18,2026-10-25,documentacion,EMP-010,6
+TSK-0008,PRJ-001,Optimizar carga de páginas,Hacer que el portal cargue más rápido,en progreso,alta,2026-11-28,2026-11-10,frontend/urgente,EMP-007,10
+TSK-0009,PRJ-002,Crear API de productos,Endpoints para consultar el catálogo,en progreso,alta,2026-11-15,2026-10-05,backend/urgente,EMP-004,18
+TSK-0010,PRJ-002,Diseñar catálogo en la app,Pantallas del catálogo de productos,en revisión,media,2026-12-01,2026-10-20,frontend/diseño,EMP-005,12
+TSK-0011,PRJ-002,Notificaciones push,Avisos al celular cuando hay ofertas,pendiente,media,2027-01-15,2026-11-15,backend,EMP-003,10
+TSK-0012,PRJ-002,Carrito de compras,Agregar y quitar productos del carrito,pendiente,alta,2027-02-01,2026-11-20,frontend/pagos,EMP-007,20
+TSK-0013,PRJ-002,Pruebas en Android,Probar la app en distintos celulares,pendiente,baja,2027-02-20,2026-11-20,pruebas,EMP-008,8
+TSK-0014,PRJ-003,Definir público objetivo,Investigar a quién va dirigida la campaña,terminada,alta,2026-07-01,2026-06-05,investigacion,EMP-010,10
+TSK-0015,PRJ-003,Crear contenido para redes,Imágenes y videos para la campaña,en progreso,media,2026-11-30,2026-10-15,diseño/redes,EMP-005,16
+TSK-0016,PRJ-003,Landing page de la campaña,Página web de la campaña,en progreso,alta,2026-11-22,2026-10-25,frontend/urgente,EMP-007,12
+TSK-0017,PRJ-003,Medir resultados,Revisar las métricas de la campaña,pendiente,baja,2026-12-20,2026-11-10,investigacion,EMP-010,6
+TSK-0018,PRJ-004,Registrar entradas de almacén,Captura de productos que llegan,terminada,alta,2025-10-30,2025-08-20,backend/base de datos,EMP-004,24
+TSK-0019,PRJ-004,Reporte de existencias,Reporte de productos disponibles,terminada,media,2026-01-15,2025-11-01,backend/reportes,EMP-003,12
+TSK-0020,PRJ-004,Lector de códigos de barras,Registrar productos con el escáner,terminada,alta,2026-03-30,2026-01-10,backend,EMP-003,20
+TSK-0021,PRJ-004,Capacitación al personal,Enseñar a usar el sistema,terminada,baja,2026-06-15,2026-05-01,documentacion,EMP-010,8
+TSK-0022,PRJ-006,Inventario de servidores,Lista de servidores a migrar,terminada,media,2026-09-30,2026-09-05,nube/investigacion,EMP-010,10
+TSK-0023,PRJ-006,Migrar base de datos,Pasar la base de datos a la nube,en progreso,alta,2026-12-10,2026-10-01,backend/base de datos/nube,EMP-004,30
+TSK-0024,PRJ-006,Configurar respaldos,Respaldos automáticos en la nube,pendiente,media,2027-01-30,2026-11-15,nube,EMP-008,12

@@ -1,0 +1,7 @@
+project_id,name,description,department,manager_id,start_date,end_date,budget,status
+PRJ-001,Portal de clientes,Rediseño del portal web de clientes,Desarrollo,EMP-002,2026-02-01,2026-12-15,850000,activo
+PRJ-002,App móvil de ventas,Aplicación para que los clientes compren desde el celular,Desarrollo,EMP-006,2026-04-10,2027-03-31,1250000,activo
+PRJ-003,Campaña de lanzamiento,Campaña en redes para el lanzamiento de la app,Marketing,EMP-009,2026-06-01,2026-12-20,400000,activo
+PRJ-004,Sistema de inventario,Control de entradas y salidas del almacén,Operaciones,EMP-002,2025-08-15,2026-06-30,600000,cerrado
+PRJ-005,Rediseño de marca,Nuevo logo y colores de la empresa,Marketing,EMP-009,2025-03-01,2025-11-30,200000,cerrado
+PRJ-006,Migración a la nube,Mover los servidores de la empresa a la nube,Operaciones,EMP-006,2026-09-01,2027-05-31,950000,pausado

@@ -1,11 +1,14 @@
+import json
 from datetime import datetime
 
-from connect import get_mongo_db, get_cassandra_session
+from connect import get_mongo_db, get_cassandra_session, get_dgraph_client
 from Mongo import mongo
 from Cassandra import cassandra
+from Dgraph import dgraph
 
 mongo_client, db = get_mongo_db()
 cassandra_cluster, session = get_cassandra_session()
+dgraph_stub, dgraph_client = get_dgraph_client()
 
 
 # Cassandra
@@ -107,8 +110,43 @@ def presupuesto_por_departamento():
         print(doc)
 
 
-def pendiente():
-    print("Esta consulta todavia no esta lista")
+# Dgraph
+def miembros_equipo():
+    team_id = input("Equipo (ej. TEAM-01): ")
+    resultado = dgraph.get_team_members_tasks(dgraph_client, team_id)
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))
+
+
+def dependencias_tarea():
+    task_id = input("Tarea (ej. TSK-0005): ")
+    resultado = dgraph.get_task_dependencies(dgraph_client, task_id)
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))
+
+
+def tareas_bloqueadas():
+    task_id = input("Tarea (ej. TSK-0003): ")
+    resultados = dgraph.get_blocked_tasks(dgraph_client, task_id)
+    for tarea in resultados:
+        print(tarea)
+
+
+def carga_trabajo():
+    team_id = input("Equipo (ej. TEAM-01): ")
+    resultado = dgraph.get_team_workload(dgraph_client, team_id)
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))
+
+
+def equipos_proyecto():
+    project_id = input("Proyecto (ej. PRJ-001): ")
+    resultado = dgraph.get_project_teams(dgraph_client, project_id)
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))
+
+
+def cadena_mando():
+    employee_id = input("Empleado (ej. EMP-008): ")
+    resultados = dgraph.get_chain_of_command(dgraph_client, employee_id)
+    for jefe in resultados:
+        print(jefe)
 
 
 def menu():
@@ -130,7 +168,7 @@ def menu():
 11. Conteo de tareas por estado de un proyecto
 12. Presupuesto y numero de proyectos por departamento
 --- Dgraph ---
-13. Miembros de un equipo y sus tareas en progreso
+13. Miembros de un equipo y sus tareas sin terminar
 14. Dependencias directas de una tarea
 15. Tareas afectadas por el retraso de una tarea
 16. Carga de trabajo de los integrantes de un equipo
@@ -165,12 +203,23 @@ def menu():
             conteo_por_estado()
         elif opcion == "12":
             presupuesto_por_departamento()
-        elif opcion in ["13", "14", "15", "16", "17", "18"]:
-            pendiente()
+        elif opcion == "13":
+            miembros_equipo()
+        elif opcion == "14":
+            dependencias_tarea()
+        elif opcion == "15":
+            tareas_bloqueadas()
+        elif opcion == "16":
+            carga_trabajo()
+        elif opcion == "17":
+            equipos_proyecto()
+        elif opcion == "18":
+            cadena_mando()
         elif opcion == "0":
             print("Saliendo")
             mongo_client.close()
             cassandra_cluster.shutdown()
+            dgraph_stub.close()
             break
         else:
             print("Opción inválida")

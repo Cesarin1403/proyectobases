@@ -1,4 +1,4 @@
-team_id,team_name,leader_id,members
-TEAM-01,Backend,EMP-003,EMP-003/EMP-004
-TEAM-02,Frontend y diseño,EMP-007,EMP-005/EMP-007
-TEAM-03,Calidad y análisis,EMP-010,EMP-008/EMP-010
+team_id,team_name,leader_id,members,projects
+TEAM-01,Backend,EMP-003,EMP-003/EMP-004,PRJ-001/PRJ-002/PRJ-004/PRJ-006
+TEAM-02,Frontend y diseño,EMP-007,EMP-005/EMP-007,PRJ-001/PRJ-002/PRJ-003
+TEAM-03,Calidad y análisis,EMP-010,EMP-008/EMP-010,PRJ-001/PRJ-002/PRJ-003/PRJ-004/PRJ-006

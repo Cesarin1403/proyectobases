@@ -3,9 +3,12 @@ import uuid
 from datetime import datetime
 from decimal import Decimal
 
-from connect import get_mongo_db, get_cassandra_session
+import pydgraph
+
+from connect import get_mongo_db, get_cassandra_session, get_dgraph_client
 from Mongo.mongo import create_indexes
 from Cassandra.cassandra import CREATE_TABLES, create_schema, insert_rows, year_month
+from Dgraph import dgraph
 
 
 def leer_csv(nombre):
@@ -126,6 +129,100 @@ def cargar_cassandra():
     cluster.shutdown()
 
 
+def cargar_dgraph():
+    stub, client = get_dgraph_client()
+
+    client.alter(pydgraph.Operation(drop_all=True))
+    dgraph.create_schema(client)
+
+    empleados = leer_csv("empleados.csv")
+    equipos = leer_csv("equipos.csv")
+    proyectos = leer_csv("proyectos.csv")
+    tareas = leer_csv("tareas.csv")
+
+    nodos = []
+    for empleado in empleados:
+        nodos.append({
+            "uid": "_:" + empleado["employee_id"],
+            "dgraph.type": "Employee",
+            "employee_id": empleado["employee_id"],
+            "name": empleado["name"],
+            "role": empleado["role"],
+            "email": empleado["email"]
+        })
+
+    for equipo in equipos:
+        nodos.append({
+            "uid": "_:" + equipo["team_id"],
+            "dgraph.type": "Team",
+            "team_id": equipo["team_id"],
+            "team_name": equipo["team_name"]
+        })
+
+    for proyecto in proyectos:
+        nodos.append({
+            "uid": "_:" + proyecto["project_id"],
+            "dgraph.type": "Project",
+            "project_id": proyecto["project_id"],
+            "name": proyecto["name"],
+            "status": proyecto["status"]
+        })
+
+    for tarea in tareas:
+        nodos.append({
+            "uid": "_:" + tarea["task_id"],
+            "dgraph.type": "Task",
+            "task_id": tarea["task_id"],
+            "title": tarea["title"],
+            "status": tarea["status"],
+            "priority": tarea["priority"],
+            "due_date": tarea["due_date"]
+        })
+
+    txn = client.txn()
+    try:
+        res = txn.mutate(set_obj=nodos)
+        txn.commit()
+        uids = res.uids
+    finally:
+        txn.discard()
+
+    relaciones = []
+    for empleado in empleados:
+        if empleado["reports_to"] != "":
+            relaciones.append((empleado["employee_id"], "reports_to", empleado["reports_to"]))
+
+    for equipo in equipos:
+        relaciones.append((equipo["team_id"], "leader", equipo["leader_id"]))
+        for miembro in equipo["members"].split("/"):
+            relaciones.append((equipo["team_id"], "members", miembro))
+        for proyecto in equipo["projects"].split("/"):
+            relaciones.append((proyecto, "teams", equipo["team_id"]))
+
+    for tarea in tareas:
+        relaciones.append((tarea["assigned_to"], "assigned_tasks", tarea["task_id"]))
+
+    for dependencia in leer_csv("dependencias.csv"):
+        relaciones.append((dependencia["task_id"], "depends_on", dependencia["depends_on"]))
+
+    txn = client.txn()
+    try:
+        for origen, relacion, destino in relaciones:
+            txn.mutate(set_obj={
+                "uid": uids[origen],
+                relacion: {
+                    "uid": uids[destino]
+                }
+            })
+        txn.commit()
+    finally:
+        txn.discard()
+
+    print(f"Dgraph: {len(nodos)} nodos y {len(relaciones)} relaciones")
+    stub.close()
+
+
 if __name__ == "__main__":
     cargar_mongo()
     cargar_cassandra()
+    cargar_dgraph()

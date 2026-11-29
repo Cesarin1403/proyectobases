@@ -1,0 +1,26 @@
+activity_timestamp,employee_id,task_id,project_id,activity_type,description
+2026-10-06 10:15,EMP-003,TSK-0001,PRJ-001,inicio,Empezó la pantalla de login
+2026-10-23 09:30,EMP-003,TSK-0004,PRJ-001,inicio,Empezó la integración con el proveedor de pagos
+2026-10-29 14:00,EMP-003,TSK-0001,PRJ-001,avance,Terminó el endpoint de inicio de sesión
+2026-11-12 11:20,EMP-003,TSK-0004,PRJ-001,avance,Conectó el ambiente de pruebas del proveedor
+2026-11-18 09:10,EMP-003,TSK-0001,PRJ-001,avance,Corrigió los errores del login reportados en pruebas
+2026-11-24 16:00,EMP-003,TSK-0004,PRJ-001,avance,Registró pagos de prueba correctamente
+2026-10-05 09:00,EMP-004,TSK-0023,PRJ-006,inicio,Empezó la migración de la base de datos
+2026-10-07 11:00,EMP-004,TSK-0009,PRJ-002,inicio,Empezó la API de productos
+2026-10-30 15:30,EMP-004,TSK-0009,PRJ-002,avance,Terminó los endpoints de consulta del catálogo
+2026-11-14 10:00,EMP-004,TSK-0023,PRJ-006,avance,Migró las tablas de clientes
+2026-11-25 12:30,EMP-004,TSK-0009,PRJ-002,avance,Agregó filtros por categoría
+2026-10-21 09:30,EMP-005,TSK-0010,PRJ-002,inicio,Empezó las pantallas del catálogo
+2026-11-10 15:00,EMP-005,TSK-0015,PRJ-003,avance,Subió las primeras imágenes de la campaña
+2026-11-25 18:00,EMP-005,TSK-0010,PRJ-002,revision,Mandó el diseño del catálogo a revisión
+2026-10-27 09:00,EMP-007,TSK-0016,PRJ-003,inicio,Empezó la landing page
+2026-11-11 09:30,EMP-007,TSK-0008,PRJ-001,inicio,Empezó a optimizar la carga del portal
+2026-11-18 13:00,EMP-007,TSK-0008,PRJ-001,avance,Comprimió las imágenes del portal
+2026-11-21 17:00,EMP-007,TSK-0016,PRJ-003,avance,Terminó el formulario de registro de la landing
+2026-11-06 10:00,EMP-008,TSK-0006,PRJ-001,inicio,Empezó las pruebas del login
+2026-11-18 11:45,EMP-008,TSK-0006,PRJ-001,avance,Encontró dos errores en el login
+2026-11-18 17:45,EMP-008,TSK-0006,PRJ-001,revision,Mandó las pruebas del login a revisión
+2026-11-18 18:30,EMP-002,TSK-0006,PRJ-001,revision,Revisó el reporte de pruebas del login
+2026-11-25 09:00,EMP-006,TSK-0012,PRJ-002,asignacion,Asignó el carrito de compras a Valeria
+2026-11-03 10:00,EMP-010,TSK-0007,PRJ-001,avance,Hizo el índice de la documentación
+2026-11-12 12:00,EMP-010,TSK-0017,PRJ-003,avance,Definió las métricas a medir

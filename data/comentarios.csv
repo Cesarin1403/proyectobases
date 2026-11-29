@@ -1,0 +1,17 @@
+comment_timestamp,task_id,employee_id,comment_text
+2026-10-02 10:00,TSK-0001,EMP-002,Hay que usar el mismo diseño del portal
+2026-10-15 12:30,TSK-0001,EMP-003,Ya quedó la validación de contraseña
+2026-10-29 14:10,TSK-0001,EMP-003,El endpoint ya regresa el token
+2026-11-08 09:45,TSK-0001,EMP-008,Falla cuando el correo tiene mayúsculas
+2026-11-18 09:20,TSK-0001,EMP-003,Ya corregí lo de las mayúsculas
+2026-11-19 11:00,TSK-0001,EMP-002,Ya pasó la fecha de entrega y falta cerrarla
+2026-10-10 18:05,TSK-0002,EMP-005,Ya está lista para revisión
+2026-10-18 17:35,TSK-0002,EMP-002,Aprobada
+2026-10-22 15:10,TSK-0004,EMP-002,Diego se queda con esta tarea
+2026-11-12 11:30,TSK-0004,EMP-003,Ya tenemos las llaves del ambiente de pruebas
+2026-11-07 10:00,TSK-0006,EMP-008,Voy a probar con cinco usuarios distintos
+2026-11-18 11:50,TSK-0006,EMP-008,Encontré dos errores y se los pasé a Diego
+2026-11-18 18:35,TSK-0006,EMP-002,Reviso el reporte mañana
+2026-10-08 09:00,TSK-0009,EMP-006,Primero el catálogo y luego el carrito
+2026-10-30 15:40,TSK-0009,EMP-004,Los endpoints de consulta ya están listos
+2026-11-25 12:40,TSK-0009,EMP-005,Necesito el campo de imagen para el diseño

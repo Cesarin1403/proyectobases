@@ -1,0 +1,36 @@
+task_id,change_timestamp,employee_id,change_type,old_value,new_value
+TSK-0001,2026-10-01 09:30,EMP-002,asignacion,sin asignar,EMP-003
+TSK-0001,2026-10-06 10:15,EMP-003,estado,pendiente,en progreso
+TSK-0001,2026-10-20 12:00,EMP-002,prioridad,media,alta
+TSK-0001,2026-11-03 16:40,EMP-002,fecha_entrega,2026-10-31,2026-11-10
+TSK-0002,2026-09-15 11:00,EMP-002,asignacion,sin asignar,EMP-005
+TSK-0002,2026-09-17 09:20,EMP-005,estado,pendiente,en progreso
+TSK-0002,2026-10-10 18:00,EMP-005,estado,en progreso,en revisión
+TSK-0002,2026-10-18 17:30,EMP-002,estado,en revisión,terminada
+TSK-0003,2026-09-01 10:00,EMP-002,asignacion,sin asignar,EMP-004
+TSK-0003,2026-09-02 09:00,EMP-004,estado,pendiente,en progreso
+TSK-0003,2026-09-24 17:00,EMP-004,estado,en progreso,en revisión
+TSK-0003,2026-09-28 13:00,EMP-002,estado,en revisión,terminada
+TSK-0004,2026-10-20 10:00,EMP-002,asignacion,sin asignar,EMP-007
+TSK-0004,2026-10-22 15:00,EMP-002,asignacion,EMP-007,EMP-003
+TSK-0004,2026-10-23 09:30,EMP-003,estado,pendiente,en progreso
+TSK-0006,2026-11-05 09:00,EMP-002,asignacion,sin asignar,EMP-008
+TSK-0006,2026-11-06 10:00,EMP-008,estado,pendiente,en progreso
+TSK-0006,2026-11-18 17:45,EMP-008,estado,en progreso,en revisión
+TSK-0009,2026-10-05 09:00,EMP-006,asignacion,sin asignar,EMP-004
+TSK-0009,2026-10-07 11:00,EMP-004,estado,pendiente,en progreso
+TSK-0009,2026-10-28 13:00,EMP-006,prioridad,media,alta
+TSK-0009,2026-11-12 16:00,EMP-006,fecha_entrega,2026-11-08,2026-11-15
+TSK-0010,2026-10-20 12:00,EMP-006,asignacion,sin asignar,EMP-005
+TSK-0010,2026-10-21 09:30,EMP-005,estado,pendiente,en progreso
+TSK-0010,2026-11-25 18:00,EMP-005,estado,en progreso,en revisión
+TSK-0016,2026-10-25 10:00,EMP-009,asignacion,sin asignar,EMP-007
+TSK-0016,2026-10-27 09:00,EMP-007,estado,pendiente,en progreso
+TSK-0016,2026-11-10 12:00,EMP-009,prioridad,media,alta
+TSK-0020,2026-01-10 09:00,EMP-002,asignacion,sin asignar,EMP-003
+TSK-0020,2026-01-12 10:00,EMP-003,estado,pendiente,en progreso
+TSK-0020,2026-03-20 16:00,EMP-003,estado,en progreso,en revisión
+TSK-0020,2026-03-26 18:00,EMP-002,estado,en revisión,terminada
+TSK-0023,2026-10-01 11:00,EMP-006,asignacion,sin asignar,EMP-004
+TSK-0023,2026-10-05 09:00,EMP-004,estado,pendiente,en progreso
+TSK-0023,2026-11-02 10:00,EMP-006,fecha_entrega,2026-11-30,2026-12-10

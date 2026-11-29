@@ -1,0 +1,9 @@
+team_id,completed_at,task_id,task_title,project_id,employee_id
+TEAM-02,2026-10-18 17:30,TSK-0002,Diseñar pantalla de inicio,PRJ-001,EMP-005
+TEAM-01,2026-09-28 13:00,TSK-0003,Crear base de datos de clientes,PRJ-001,EMP-004
+TEAM-03,2026-06-29 12:00,TSK-0014,Definir público objetivo,PRJ-003,EMP-010
+TEAM-01,2025-10-27 16:00,TSK-0018,Registrar entradas de almacén,PRJ-004,EMP-004
+TEAM-01,2026-01-12 11:00,TSK-0019,Reporte de existencias,PRJ-004,EMP-003
+TEAM-01,2026-03-26 18:00,TSK-0020,Lector de códigos de barras,PRJ-004,EMP-003
+TEAM-03,2026-06-12 10:00,TSK-0021,Capacitación al personal,PRJ-004,EMP-010
+TEAM-03,2026-09-26 15:30,TSK-0022,Inventario de servidores,PRJ-006,EMP-010

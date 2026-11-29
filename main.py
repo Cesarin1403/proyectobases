@@ -1,9 +1,64 @@
 from datetime import datetime
 
-from connect import get_mongo_db
+from connect import get_mongo_db, get_cassandra_session
 from Mongo import mongo
+from Cassandra import cassandra
 
 mongo_client, db = get_mongo_db()
+cassandra_cluster, session = get_cassandra_session()
+
+
+# Cassandra
+def historial_tarea():
+    task_id = input("Tarea (ej. TSK-0001): ")
+    resultados = cassandra.get_task_changes(session, task_id)
+    for row in resultados:
+        print(row)
+
+
+def actividad_empleado():
+    employee_id = input("Empleado (ej. EMP-003): ")
+    inicio = input("Fecha inicial (AAAA-MM-DD): ")
+    fin = input("Fecha final (AAAA-MM-DD): ")
+    start = datetime.strptime(inicio, "%Y-%m-%d")
+    end = datetime.strptime(fin + " 23:59", "%Y-%m-%d %H:%M")
+    resultados = cassandra.get_employee_activity(session, employee_id, start, end)
+    for row in resultados:
+        print(row)
+
+
+def actividad_proyecto_dia():
+    project_id = input("Proyecto (ej. PRJ-001): ")
+    dia = input("Día (AAAA-MM-DD): ")
+    resultados = cassandra.get_project_activity_by_day(session, project_id, dia)
+    for row in resultados:
+        print(row)
+
+
+def horas_empleado_mes():
+    employee_id = input("Empleado (ej. EMP-003): ")
+    mes = input("Mes (AAAA-MM): ")
+    resultados = cassandra.get_employee_hours(session, employee_id, mes)
+    for row in resultados:
+        print(row)
+
+
+def comentarios_tarea():
+    task_id = input("Tarea (ej. TSK-0001): ")
+    resultados = cassandra.get_task_comments(session, task_id)
+    for row in resultados:
+        print(row)
+
+
+def completadas_equipo():
+    team_id = input("Equipo (ej. TEAM-01): ")
+    inicio = input("Fecha inicial (AAAA-MM-DD): ")
+    fin = input("Fecha final (AAAA-MM-DD): ")
+    start = datetime.strptime(inicio, "%Y-%m-%d")
+    end = datetime.strptime(fin + " 23:59", "%Y-%m-%d %H:%M")
+    resultados = cassandra.get_team_completed_tasks(session, team_id, start, end)
+    for row in resultados:
+        print(row)
 
 
 # MongoDB
@@ -86,8 +141,18 @@ def menu():
 
         opcion = input("Opción: ")
 
-        if opcion in ["1", "2", "3", "4", "5", "6"]:
-            pendiente()
+        if opcion == "1":
+            historial_tarea()
+        elif opcion == "2":
+            actividad_empleado()
+        elif opcion == "3":
+            actividad_proyecto_dia()
+        elif opcion == "4":
+            horas_empleado_mes()
+        elif opcion == "5":
+            comentarios_tarea()
+        elif opcion == "6":
+            completadas_equipo()
         elif opcion == "7":
             detalle_proyecto()
         elif opcion == "8":
@@ -105,6 +170,7 @@ def menu():
         elif opcion == "0":
             print("Saliendo")
             mongo_client.close()
+            cassandra_cluster.shutdown()
             break
         else:
             print("Opción inválida")

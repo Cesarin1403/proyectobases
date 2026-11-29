@@ -1,8 +1,11 @@
 import csv
+import uuid
 from datetime import datetime
+from decimal import Decimal
 
-from connect import get_mongo_db
+from connect import get_mongo_db, get_cassandra_session
 from Mongo.mongo import create_indexes
+from Cassandra.cassandra import CREATE_TABLES, create_schema, insert_rows, year_month
 
 
 def leer_csv(nombre):
@@ -58,5 +61,71 @@ def cargar_mongo():
     client.close()
 
 
+def cargar_cassandra():
+    cluster, session = get_cassandra_session()
+    create_schema(session)
+
+    for tabla in CREATE_TABLES:
+        session.execute(f"TRUNCATE {tabla}")
+
+    nombres = {}
+    for empleado in leer_csv("empleados.csv"):
+        nombres[empleado["employee_id"]] = empleado["name"]
+
+    cambios = []
+    for cambio in leer_csv("cambios_tareas.csv"):
+        cambio["change_timestamp"] = datetime.strptime(cambio["change_timestamp"], "%Y-%m-%d %H:%M")
+        cambio["change_id"] = uuid.uuid4()
+        cambios.append(cambio)
+
+    actividad_empleado = []
+    actividad_proyecto = []
+    for actividad in leer_csv("actividad.csv"):
+        fecha = datetime.strptime(actividad["activity_timestamp"], "%Y-%m-%d %H:%M")
+        actividad["activity_timestamp"] = fecha
+        actividad["activity_id"] = uuid.uuid4()
+
+        por_empleado = dict(actividad)
+        por_empleado["year_month"] = year_month(fecha)
+        actividad_empleado.append(por_empleado)
+
+        por_proyecto = dict(actividad)
+        por_proyecto["activity_date"] = fecha.strftime("%Y-%m-%d")
+        actividad_proyecto.append(por_proyecto)
+
+    horas = []
+    for registro in leer_csv("horas.csv"):
+        fecha = datetime.strptime(registro["log_date"], "%Y-%m-%d")
+        registro["log_date"] = fecha
+        registro["year_month"] = year_month(fecha)
+        registro["log_id"] = uuid.uuid4()
+        registro["hours_worked"] = Decimal(registro["hours_worked"])
+        horas.append(registro)
+
+    comentarios = []
+    for comentario in leer_csv("comentarios.csv"):
+        comentario["comment_timestamp"] = datetime.strptime(comentario["comment_timestamp"], "%Y-%m-%d %H:%M")
+        comentario["comment_id"] = uuid.uuid4()
+        comentario["employee_name"] = nombres[comentario["employee_id"]]
+        comentarios.append(comentario)
+
+    completadas = []
+    for tarea in leer_csv("tareas_completadas.csv"):
+        tarea["completed_at"] = datetime.strptime(tarea["completed_at"], "%Y-%m-%d %H:%M")
+        completadas.append(tarea)
+
+    total_cambios = insert_rows(session, "task_changes_by_task", cambios)
+    total_actividad = insert_rows(session, "activity_by_employee_month", actividad_empleado)
+    insert_rows(session, "activity_by_project_day", actividad_proyecto)
+    total_horas = insert_rows(session, "hours_by_employee_month", horas)
+    total_comentarios = insert_rows(session, "comments_by_task", comentarios)
+    total_completadas = insert_rows(session, "completed_tasks_by_team", completadas)
+
+    print(f"Cassandra: {total_cambios} cambios, {total_actividad} actividades, {total_horas} registros de horas, "
+          f"{total_comentarios} comentarios y {total_completadas} tareas completadas")
+    cluster.shutdown()
+
+
 if __name__ == "__main__":
     cargar_mongo()
+    cargar_cassandra()

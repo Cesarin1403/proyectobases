@@ -19,7 +19,7 @@ def get_team_members_tasks(client, team_id):
                 employee_id
                 name
                 role
-                assigned_tasks @filter(NOT eq(status, "terminada")) {
+                assigned_tasks @filter(eq(status, "en progreso")) {
                     task_id
                     title
                     status
@@ -56,7 +56,7 @@ def get_task_dependencies(client, task_id):
 def get_blocked_tasks(client, task_id):
     query = """
     query q($task_id: string) {
-        tarea(func: eq(task_id, $task_id)) @recurse(depth: 6) {
+        tarea(func: eq(task_id, $task_id)) @recurse(depth: 5) {
             task_id
             title
             status
@@ -65,49 +65,19 @@ def get_blocked_tasks(client, task_id):
     }
     """
     res = client.txn(read_only=True).query(query, variables={'$task_id': task_id})
-    data = json.loads(res.json)
-
-    afectadas = []
-    vistas = []
-    if len(data["tarea"]) == 0:
-        return afectadas
-
-    nivel = 1
-    actuales = data["tarea"][0].get("~depends_on", [])
-    while len(actuales) > 0 and nivel <= 5:
-        siguientes = []
-        for tarea in actuales:
-            if tarea["task_id"] in vistas:
-                continue
-            vistas.append(tarea["task_id"])
-            afectadas.append({
-                "task_id": tarea["task_id"],
-                "title": tarea["title"],
-                "status": tarea["status"],
-                "level": nivel
-            })
-            siguientes.extend(tarea.get("~depends_on", []))
-        actuales = siguientes
-        nivel += 1
-    return afectadas
+    return json.loads(res.json)
 
 
 def get_team_workload(client, team_id):
     query = """
     query q($team_id: string) {
-        var(func: eq(team_id, $team_id)) {
-            members {
-                activas as count(assigned_tasks @filter(eq(status, "pendiente") OR eq(status, "en progreso")))
-            }
-        }
-
         equipo(func: eq(team_id, $team_id)) {
             team_id
             team_name
-            members(orderdesc: val(activas)) {
+            members {
                 employee_id
                 name
-                active_tasks_count: val(activas)
+                active_tasks_count: count(assigned_tasks @filter(eq(status, "en progreso")))
             }
         }
     }
@@ -141,7 +111,7 @@ def get_project_teams(client, project_id):
 def get_chain_of_command(client, employee_id):
     query = """
     query q($employee_id: string) {
-        empleado(func: eq(employee_id, $employee_id)) @recurse(depth: 10) {
+        empleado(func: eq(employee_id, $employee_id)) @recurse(depth: 5) {
             employee_id
             name
             role
@@ -150,21 +120,4 @@ def get_chain_of_command(client, employee_id):
     }
     """
     res = client.txn(read_only=True).query(query, variables={'$employee_id': employee_id})
-    data = json.loads(res.json)
-
-    jefes = []
-    if len(data["empleado"]) == 0:
-        return jefes
-
-    nivel = 1
-    jefe = data["empleado"][0].get("reports_to")
-    while jefe:
-        jefes.append({
-            "employee_id": jefe["employee_id"],
-            "name": jefe["name"],
-            "role": jefe["role"],
-            "level": nivel
-        })
-        jefe = jefe.get("reports_to")
-        nivel += 1
-    return jefes
+    return json.loads(res.json)

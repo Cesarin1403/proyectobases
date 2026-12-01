@@ -125,9 +125,8 @@ def dependencias_tarea():
 
 def tareas_bloqueadas():
     task_id = input("Tarea (ej. TSK-0003): ")
-    resultados = dgraph.get_blocked_tasks(dgraph_client, task_id)
-    for tarea in resultados:
-        print(tarea)
+    resultado = dgraph.get_blocked_tasks(dgraph_client, task_id)
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))
 
 
 def carga_trabajo():
@@ -144,9 +143,8 @@ def equipos_proyecto():
 
 def cadena_mando():
     employee_id = input("Empleado (ej. EMP-008): ")
-    resultados = dgraph.get_chain_of_command(dgraph_client, employee_id)
-    for jefe in resultados:
-        print(jefe)
+    resultado = dgraph.get_chain_of_command(dgraph_client, employee_id)
+    print(json.dumps(resultado, indent=2, ensure_ascii=False))
 
 
 def menu():
@@ -168,7 +166,7 @@ def menu():
 11. Conteo de tareas por estado de un proyecto
 12. Presupuesto y numero de proyectos por departamento
 --- Dgraph ---
-13. Miembros de un equipo y sus tareas sin terminar
+13. Miembros de un equipo y sus tareas en progreso
 14. Dependencias directas de una tarea
 15. Tareas afectadas por el retraso de una tarea
 16. Carga de trabajo de los integrantes de un equipo

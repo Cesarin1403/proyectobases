@@ -109,7 +109,7 @@ Muestra el menú con las 18 consultas. Se elige el número de la consulta y se e
 | Opción | Consulta | Base de datos | Datos para probarla |
 |---|---|---|---|
 | 1 | Historial de cambios de una tarea, los últimos 20 | Cassandra | TSK-0001 |
-| 2 | Actividad de un empleado en un rango de fechas | Cassandra | EMP-003, 2026-10-01 a 2026-11-30 |
+| 2 | Actividad de un empleado en un rango de fechas | Cassandra | EMP-003, 2026-10-25 a 2026-11-05 |
 | 3 | Actividad de un proyecto en un día | Cassandra | PRJ-001, 2026-11-18 |
 | 4 | Horas registradas por un empleado en un mes | Cassandra | EMP-003, 2026-11 |
 | 5 | Últimos 10 comentarios de una tarea | Cassandra | TSK-0001 |

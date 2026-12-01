@@ -1,26 +1,71 @@
 activity_timestamp,employee_id,task_id,project_id,activity_type,description
-2026-10-06 10:15,EMP-003,TSK-0001,PRJ-001,inicio,Empezó la pantalla de login
-2026-10-23 09:30,EMP-003,TSK-0004,PRJ-001,inicio,Empezó la integración con el proveedor de pagos
-2026-10-29 14:00,EMP-003,TSK-0001,PRJ-001,avance,Terminó el endpoint de inicio de sesión
-2026-11-12 11:20,EMP-003,TSK-0004,PRJ-001,avance,Conectó el ambiente de pruebas del proveedor
-2026-11-18 09:10,EMP-003,TSK-0001,PRJ-001,avance,Corrigió los errores del login reportados en pruebas
-2026-11-24 16:00,EMP-003,TSK-0004,PRJ-001,avance,Registró pagos de prueba correctamente
-2026-10-05 09:00,EMP-004,TSK-0023,PRJ-006,inicio,Empezó la migración de la base de datos
-2026-10-07 11:00,EMP-004,TSK-0009,PRJ-002,inicio,Empezó la API de productos
-2026-10-30 15:30,EMP-004,TSK-0009,PRJ-002,avance,Terminó los endpoints de consulta del catálogo
-2026-11-14 10:00,EMP-004,TSK-0023,PRJ-006,avance,Migró las tablas de clientes
-2026-11-25 12:30,EMP-004,TSK-0009,PRJ-002,avance,Agregó filtros por categoría
-2026-10-21 09:30,EMP-005,TSK-0010,PRJ-002,inicio,Empezó las pantallas del catálogo
-2026-11-10 15:00,EMP-005,TSK-0015,PRJ-003,avance,Subió las primeras imágenes de la campaña
-2026-11-25 18:00,EMP-005,TSK-0010,PRJ-002,revision,Mandó el diseño del catálogo a revisión
-2026-10-27 09:00,EMP-007,TSK-0016,PRJ-003,inicio,Empezó la landing page
-2026-11-11 09:30,EMP-007,TSK-0008,PRJ-001,inicio,Empezó a optimizar la carga del portal
-2026-11-18 13:00,EMP-007,TSK-0008,PRJ-001,avance,Comprimió las imágenes del portal
-2026-11-21 17:00,EMP-007,TSK-0016,PRJ-003,avance,Terminó el formulario de registro de la landing
-2026-11-06 10:00,EMP-008,TSK-0006,PRJ-001,inicio,Empezó las pruebas del login
-2026-11-18 11:45,EMP-008,TSK-0006,PRJ-001,avance,Encontró dos errores en el login
-2026-11-18 17:45,EMP-008,TSK-0006,PRJ-001,revision,Mandó las pruebas del login a revisión
-2026-11-18 18:30,EMP-002,TSK-0006,PRJ-001,revision,Revisó el reporte de pruebas del login
-2026-11-25 09:00,EMP-006,TSK-0012,PRJ-002,asignacion,Asignó el carrito de compras a Valeria
-2026-11-03 10:00,EMP-010,TSK-0007,PRJ-001,avance,Hizo el índice de la documentación
-2026-11-12 12:00,EMP-010,TSK-0017,PRJ-003,avance,Definió las métricas a medir
+2026-01-10 09:00,EMP-002,TSK-0020,PRJ-004,reasignación,Asignó la tarea a Diego Ruiz
+2026-01-12 10:00,EMP-003,TSK-0020,PRJ-004,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-03-20 16:00,EMP-003,TSK-0020,PRJ-004,cambio de estado,Cambió el estado de en progreso a en revisión
+2026-03-26 18:00,EMP-002,TSK-0020,PRJ-004,cambio de estado,Cambió el estado de en revisión a terminada
+2026-09-01 10:00,EMP-002,TSK-0003,PRJ-001,reasignación,Asignó la tarea a Ana López
+2026-09-02 09:00,EMP-004,TSK-0003,PRJ-001,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-09-15 11:00,EMP-002,TSK-0002,PRJ-001,reasignación,Asignó la tarea a Sofía Ramírez
+2026-09-17 09:20,EMP-005,TSK-0002,PRJ-001,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-09-24 17:00,EMP-004,TSK-0003,PRJ-001,cambio de estado,Cambió el estado de en progreso a en revisión
+2026-09-28 13:00,EMP-002,TSK-0003,PRJ-001,cambio de estado,Cambió el estado de en revisión a terminada
+2026-10-01 09:30,EMP-002,TSK-0001,PRJ-001,reasignación,Asignó la tarea a Diego Ruiz
+2026-10-01 11:00,EMP-006,TSK-0023,PRJ-006,reasignación,Asignó la tarea a Ana López
+2026-10-02 10:00,EMP-002,TSK-0001,PRJ-001,comentario,Hay que usar el mismo diseño del portal
+2026-10-05 09:00,EMP-004,TSK-0023,PRJ-006,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-10-05 09:00,EMP-006,TSK-0009,PRJ-002,reasignación,Asignó la tarea a Ana López
+2026-10-05 19:00,EMP-004,TSK-0023,PRJ-006,registro de horas,Registró 2 horas
+2026-10-06 10:15,EMP-003,TSK-0001,PRJ-001,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-10-06 19:00,EMP-003,TSK-0001,PRJ-001,registro de horas,Registró 4 horas
+2026-10-07 11:00,EMP-004,TSK-0009,PRJ-002,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-10-07 19:00,EMP-004,TSK-0009,PRJ-002,registro de horas,Registró 3 horas
+2026-10-08 09:00,EMP-006,TSK-0009,PRJ-002,comentario,Primero el catálogo y luego el carrito
+2026-10-10 18:00,EMP-005,TSK-0002,PRJ-001,cambio de estado,Cambió el estado de en progreso a en revisión
+2026-10-10 18:05,EMP-005,TSK-0002,PRJ-001,comentario,Ya está lista para revisión
+2026-10-15 12:30,EMP-003,TSK-0001,PRJ-001,comentario,Ya quedó la validación de contraseña
+2026-10-15 19:00,EMP-003,TSK-0001,PRJ-001,registro de horas,Registró 3 horas
+2026-10-18 17:30,EMP-002,TSK-0002,PRJ-001,cambio de estado,Cambió el estado de en revisión a terminada
+2026-10-18 17:35,EMP-002,TSK-0002,PRJ-001,comentario,Aprobada
+2026-10-20 10:00,EMP-002,TSK-0004,PRJ-001,reasignación,Asignó la tarea a Valeria Castro
+2026-10-20 12:00,EMP-006,TSK-0010,PRJ-002,reasignación,Asignó la tarea a Sofía Ramírez
+2026-10-21 09:30,EMP-005,TSK-0010,PRJ-002,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-10-22 15:00,EMP-002,TSK-0004,PRJ-001,reasignación,Reasignó la tarea de Valeria Castro a Diego Ruiz
+2026-10-22 15:10,EMP-002,TSK-0004,PRJ-001,comentario,Diego se queda con esta tarea
+2026-10-23 09:30,EMP-003,TSK-0004,PRJ-001,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-10-23 19:00,EMP-003,TSK-0004,PRJ-001,registro de horas,Registró 2.5 horas
+2026-10-25 10:00,EMP-009,TSK-0016,PRJ-003,reasignación,Asignó la tarea a Valeria Castro
+2026-10-27 09:00,EMP-007,TSK-0016,PRJ-003,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-10-29 14:10,EMP-003,TSK-0001,PRJ-001,comentario,El endpoint ya regresa el token
+2026-10-29 19:00,EMP-003,TSK-0001,PRJ-001,registro de horas,Registró 5 horas
+2026-10-30 15:40,EMP-004,TSK-0009,PRJ-002,comentario,Los endpoints de consulta ya están listos
+2026-10-30 19:00,EMP-004,TSK-0009,PRJ-002,registro de horas,Registró 4.5 horas
+2026-11-02 19:00,EMP-003,TSK-0001,PRJ-001,registro de horas,Registró 3.5 horas
+2026-11-03 19:00,EMP-003,TSK-0004,PRJ-001,registro de horas,Registró 4 horas
+2026-11-04 19:00,EMP-004,TSK-0009,PRJ-002,registro de horas,Registró 4 horas
+2026-11-05 09:00,EMP-002,TSK-0006,PRJ-001,reasignación,Asignó la tarea a Andrés Navarro
+2026-11-05 19:00,EMP-003,TSK-0001,PRJ-001,registro de horas,Registró 2.5 horas
+2026-11-06 10:00,EMP-008,TSK-0006,PRJ-001,cambio de estado,Cambió el estado de pendiente a en progreso
+2026-11-06 19:00,EMP-008,TSK-0006,PRJ-001,registro de horas,Registró 2 horas
+2026-11-07 10:00,EMP-008,TSK-0006,PRJ-001,comentario,Voy a probar con cinco usuarios distintos
+2026-11-08 09:45,EMP-008,TSK-0001,PRJ-001,comentario,Falla cuando el correo tiene mayúsculas
+2026-11-10 19:00,EMP-003,TSK-0004,PRJ-001,registro de horas,Registró 5 horas
+2026-11-10 19:00,EMP-005,TSK-0015,PRJ-003,registro de horas,Registró 3 horas
+2026-11-11 19:00,EMP-007,TSK-0008,PRJ-001,registro de horas,Registró 3 horas
+2026-11-12 11:30,EMP-003,TSK-0004,PRJ-001,comentario,Ya tenemos las llaves del ambiente de pruebas
+2026-11-12 19:00,EMP-003,TSK-0004,PRJ-001,registro de horas,Registró 3 horas
+2026-11-14 19:00,EMP-004,TSK-0023,PRJ-006,registro de horas,Registró 6 horas
+2026-11-18 09:20,EMP-003,TSK-0001,PRJ-001,comentario,Ya corregí lo de las mayúsculas
+2026-11-18 11:50,EMP-008,TSK-0006,PRJ-001,comentario,Encontré dos errores y se los pasé a Diego
+2026-11-18 17:45,EMP-008,TSK-0006,PRJ-001,cambio de estado,Cambió el estado de en progreso a en revisión
+2026-11-18 18:35,EMP-002,TSK-0006,PRJ-001,comentario,Reviso el reporte mañana
+2026-11-18 19:00,EMP-003,TSK-0001,PRJ-001,registro de horas,Registró 2 horas
+2026-11-18 19:00,EMP-007,TSK-0008,PRJ-001,registro de horas,Registró 4 horas
+2026-11-18 19:00,EMP-008,TSK-0006,PRJ-001,registro de horas,Registró 3.5 horas
+2026-11-19 11:00,EMP-002,TSK-0001,PRJ-001,comentario,Ya pasó la fecha de entrega y falta cerrarla
+2026-11-20 19:00,EMP-004,TSK-0009,PRJ-002,registro de horas,Registró 3.5 horas
+2026-11-21 19:00,EMP-007,TSK-0016,PRJ-003,registro de horas,Registró 5.5 horas
+2026-11-24 19:00,EMP-003,TSK-0004,PRJ-001,registro de horas,Registró 4.5 horas
+2026-11-25 12:40,EMP-005,TSK-0009,PRJ-002,comentario,Necesito el campo de imagen para el diseño
+2026-11-25 18:00,EMP-005,TSK-0010,PRJ-002,cambio de estado,Cambió el estado de en progreso a en revisión
+2026-11-25 19:00,EMP-004,TSK-0009,PRJ-002,registro de horas,Registró 2 horas
+2026-11-25 19:00,EMP-005,TSK-0010,PRJ-002,registro de horas,Registró 4 horas
